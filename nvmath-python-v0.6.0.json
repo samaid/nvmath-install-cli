@@ -1,0 +1,40 @@
+{
+    "project_name": "nvmath-python",
+    "project_description": "nvmath-python (Beta) is an open source library that bridges the gap between Python scientific community and NVIDIA CUDA-X™ math Libraries by reimagining Python’s performance-oriented APIs. It interoperates with and complements existing array libraries such as NumPy, CuPy, and PyTorch by pushing performance limits to new levels through such capabilities as stateful APIs, just-in-time kernel fusion, custom callbacks, and scaling to many GPUs.",
+    "project_copyright": "Copyright © 2025, NVIDIA CORPORATION & AFFILIATES",
+    "project_github_url": "https://github.com/NVIDIA/nvmath-python",
+    "project_documentation_url": "https://docs.nvidia.com/cuda/nvmath-python/index.html",
+    "project_version": "0.6.0",
+
+    "selection_questions": [
+        {
+            "id": "cuda_toolkit_version",
+            "title": "Select CUDA Toolkit version",
+            "description": "nvmath-python is designed to have most of its dependencies [italic]optional[/italic], but provides [italic]convenient[/italic] installation commands for users to quickly spin up a development environment. The easiest way (recommended for most users) to install nvmath-python is by pulling in [italic]optional[/italic] dependencies via Python package manager. Some of optional dependencies require specifc version of CUDA Toolkit, you need to specify the version here. If you don't know which version to use, latest version is recommended. If you want to manually install dependencies (recommended for advanced users), please select [bold]System-Installed[/bold].",
+            "prompt": "Which CUDA Toolkit version do you want to use?",
+            "type": "single_choice",
+            "options": [
+                {"id": "11.x", "option": "11.x", "description": "Some features may be unavailable in this version", "key": "1"},
+                {"id": "12.x", "option": "12.x", "description": "This is among the most broadly used versions of CUDA Toolkit", "key": "2"},
+                {"id": "system_installed", "option": "System-Installed", "description": "Select if you want to  install dependencies manually", "key": "3"}
+            ],
+            "default_id": "12.x"
+        },
+
+        {
+            "id": "optional_packages",
+            "type": "multi_choice",
+            "prompt": "Which optional packages do you want to install? (Select all that apply)",
+            "options": [
+                {"id": "cpu", "option": "CPU", "description": "Install CPU support", "key":"1"},
+                {"id": "device_apis", "option": "Device APIs", "description": "Install device APIs support", "key":"2", "available_if": {"question_id": "cuda_toolkit_version", "option_ids_selected":["12.x", "13.x"]}},
+                {"id": "distributed_apis", "option": "Distributed APIs", "description": "Install distributed APIs support", "key":"3", "available_if": {"question_id": "cuda_toolkit_version", "option_ids_selected":["12.x", "13.x"]}}
+            ],
+            "default_ids": []
+        }
+    ],
+
+    "required_packages": [
+        "nvmath-python"
+    ]
+}

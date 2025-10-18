@@ -1,0 +1,92 @@
+{
+    "project_name": "What to do today?",
+    "project_description": "Decide with your friends what do you want to do today. Select from the list of activities.",
+    "project_copyright": "Copyright © 2025, PyCodDIY",
+    "project_version": "0.0.1",
+
+    "selection_questions": [
+        {
+            "id": "home_or_away",
+            "title": "Stay home or go out",
+            "description": "Decide with your friends what do you want to do today. Select from the list of activities.",
+            "prompt": "Do you want to stay home or go out?",
+            "type": "single_choice",
+            "options": [
+                {"id": "home", "option": "Home", "description": "Stay home and relax", "key": "h"},
+                {"id": "away", "option": "Away", "description": "Go out and have fun", "key": "a"}
+            ],
+            "default_id": "away"
+        },
+
+        {
+            "id": "activity_home",
+            "available_if": {"question_id": "home_or_away", "option_ids_selected":["home"]},
+            "title": "Activities to do at home",
+            "description": "Select from the list of activities to do at home.",
+            "prompt": "What do you want to do at home?",
+            "type": "multi_choice",
+            "options": [
+                {"id": "watch_movie", "option": "Watch a movie", "description": "Watch a movie", "key": "w"},
+                {"id": "play_game", "option": "Play a game", "description": "Play a game", "key": "p"},
+                {"id": "read_book", "option": "Read a book", "description": "Read a book", "key": "r"}
+            ],
+            "default_ids": ["watch_movie", "play_game"]
+        },
+
+        {
+            "id": "weather_forecast",
+            "available_if": {"question_id": "home_or_away", "option_ids_selected":["away"]},
+            "title": "Weather forecast",
+            "description": "Check the weather forecast for the day",
+            "prompt": "What is the weather forecast for the day to go out?",
+            "type": "multi_choice",
+            "options": [
+                {"id": "sunny", "option": "Sunny", "description": "Sunny", "key": "s"},
+                {"id": "hot", "option": "Hot", "description": "Hot", "key": "h"},
+                {"id": "freezing", "option": "Freezing", "description": "Freezing", "key": "f"},
+                {"id": "chilly", "option": "Chilly", "description": "Chilly", "key": "c"},
+                {"id": "cold", "option": "Cold", "description": "Cold", "key": "o"},
+                {"id": "rainy", "option": "Rainy", "description": "Rainy", "key": "r"},
+                {"id": "snowy", "option": "Snowy", "description": "Snowy", "key": "y"}
+            ],
+            "default_ids": ["sunny", "warm"]
+        },
+
+        {
+            "id": "activity_away",
+            "available_if": {"question_id": "home_or_away", "option_ids_selected":["away"]},
+            "title": "Activities to do away",
+            "description": "Select from the list of activities to do away.",
+            "prompt": "What do you want to do outside?",
+            "type": "multi_choice",
+            "options": [
+                {"id": "go_to_the_park", "option": "Go to the park", "description": "Go to the park", "key": "1", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["sunny", "warm"]}},
+                {"id": "go_to_the_beach", "option": "Go to the beach", "description": "Go to the beach", "key": "2", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["sunny", "warm"]}},
+                {"id": "go_to_the_mountain", "option": "Go to the mountain", "description": "Go to the mountain", "key": "3", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["cold", "freezing"]}},
+                {"id": "go_to_the_city", "option": "Go to the city", "description": "Go to the city", "key": "4", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["hot", "chilly"]}},
+                {"id": "go_to_the_countryside", "option": "Go to the countryside", "description": "Go to the countryside", "key": "5", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["hot", "chilly"]}},
+                {"id": "go_to_the_lake", "option": "Go to the lake", "description": "Go to the lake", "key": "6", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["hot", "chilly"]}},
+                {"id": "go_to_the_river", "option": "Go to the river", "description": "Go to the river", "key": "7", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["rainy", "snowy"]}},
+                {"id": "go_to_the_sea", "option": "Go to the sea", "description": "Go to the sea", "key": "8", "available_if": {"question_id": "weather_forecast", "option_ids_selected":["rainy", "snowy"]}}
+            ],
+            "default_ids": ["go_to_the_park", "go_to_the_city"]
+        },
+
+        {
+            "id": "movie_or_series",
+            "available_if": {"question_id": "activity_home", "option_ids_selected":["watch_movie"]},
+            "title": "Movie or series",
+            "description": "Select from the list of movies or series to watch at home.",
+            "prompt": "What do you want to watch at home?",
+            "type": "multi_choice",
+            "options": [
+                {"id": "the_matrix", "option": "The Matrix", "description": "The Matrix", "key": "t"},
+                {"id": "the_lord_of_the_rings", "option": "The Lord of the Rings", "description": "The Lord of the Rings", "key": "l"},
+                {"id": "the_hobbit", "option": "The Hobbit", "description": "The Hobbit", "key": "h"},
+                {"id": "the_matrix_reloaded", "option": "The Matrix Reloaded", "description": "The Matrix Reloaded", "key": "r"},
+                {"id": "the_matrix_revolutions", "option": "The Matrix Revolutions", "description": "The Matrix Revolutions", "key": "v"}
+            ],
+            "default_ids": ["the_matrix", "the_lord_of_the_rings"]
+        }
+    ]
+}
